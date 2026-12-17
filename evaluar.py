@@ -2,8 +2,8 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-ref = json.loads(Path("referencia/hu001.json").read_text(encoding="utf-8"))
-casos = json.loads(Path("salida/hu001.json").read_text(encoding="utf-8"))["casos"]
+ref = json.loads(Path("referencia/hu002.json").read_text(encoding="utf-8"))
+casos = json.loads(Path("salida/hu002.json").read_text(encoding="utf-8"))["casos"]
 
 req = {c["req"] for c in casos}
 print("Casos:", len(casos))

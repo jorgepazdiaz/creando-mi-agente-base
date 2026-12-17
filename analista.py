@@ -5,7 +5,7 @@ from skills import leer_skill
 meta, instrucciones = leer_skill("analizar-hu")
 print("usando skill:", meta["name"])
 
-hu_path = Path("hu/hu001.md")
+hu_path = Path("hu/hu002.md")
 hu = hu_path.read_text(encoding="utf-8")
 r = chat([
     {"role": "system", "content": instrucciones},

@@ -9,7 +9,7 @@ SYSTEM = """Eres un agente QA que trabaja en un bucle con herramientas.
 Antes de una tarea, carga la skill que corresponda con cargar_skill
 y sigue su procedimiento.
 Responde SIEMPRE con UN solo JSON, una herramienta por vez:
-{"herramienta": "leer_hu", "argumentos": {"hu_id": "hu001"}}
+{"herramienta": "leer_hu", "argumentos": {"hu_id": "hu002"}}
 Para terminar: {"fin": "resumen y preguntas para el PO"}
 Skills disponibles:
 """ + catalogo() + "\nHerramientas: " + json.dumps(TOOLS, ensure_ascii=False)
@@ -46,4 +46,4 @@ def agente(pedido):
     return "Me detuve: máximo de pasos (guardrail)"
 
 
-print(agente("Diseña y guarda los casos de prueba de la HU hu001."))
+print(agente("Diseña y guarda los casos de prueba de la HU hu002."))

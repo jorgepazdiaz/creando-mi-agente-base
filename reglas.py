@@ -35,7 +35,7 @@ def pedir_json(messages, intentos=3):
     raise RuntimeError("JSON inválido")
 
 
-hu = Path("hu/hu001.md").read_text(encoding="utf-8")
+hu = Path("hu/hu002.md").read_text(encoding="utf-8")
 data = pedir_json([{"role": "system", "content": SYSTEM},
                    {"role": "user", "content": hu}])
 print(json.dumps(data, indent=2, ensure_ascii=False))

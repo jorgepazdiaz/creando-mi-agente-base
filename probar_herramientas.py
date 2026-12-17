@@ -9,5 +9,5 @@ SYSTEM = ("Tienes estas herramientas: " + json.dumps(TOOLS, ensure_ascii=False)
           + '\nResponde SOLO con un JSON: '
           + '{"herramienta": "...", "argumentos": {...}}')
 texto = chat([{"role": "system", "content": SYSTEM},
-              {"role": "user", "content": "Lee la HU hu001."}])
+              {"role": "user", "content": "Lee la HU hu002."}])
 print("el modelo pide:", extraer_json(texto))
