@@ -1,0 +1,12 @@
+# Entorno virtual
+.venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+
+# Salida generada por el agente
+salida/
+
+# Sistema
+.DS_Store
