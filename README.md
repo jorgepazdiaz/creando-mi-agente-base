@@ -12,6 +12,39 @@ guarda y se evalúa.
 
 ---
 
+## 🚀 Ejecutar una HU desde cero
+
+Secuencia completa, desde clonar el repo hasta evaluar los casos generados.
+El proyecto **no usa dependencias de pip** (solo la librería estándar de
+Python y el CLI de Claude), así que no hace falta `pip install`.
+
+```bash
+# 1. Clonar el repositorio y entrar
+git clone https://github.com/jorgepazdiaz/creando-mi-agente-base.git
+cd creando-mi-agente-base
+
+# 2. Crear y activar el entorno virtual
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+
+# 3. Requisito: tener el CLI de Claude instalado y autenticado
+claude --version                   # debe responder (si no, instala Claude Code)
+#   El modelo por defecto es claude-opus-4-8 (se cambia en llm.py)
+
+# 4. Ejecutar la secuencia completa para la HU hu001
+python3 analista.py                # análisis de la HU (+ hu/hu-001-result.md)
+python3 reglas.py                  # reglas como JSON validado
+python3 probar_herramientas.py     # el modelo pide una tool
+python3 agente.py                  # el agente completo → salida/hu001.json
+python3 evaluar.py                 # evaluación contra la referencia
+```
+
+> **¿Otra HU?** Crea `hu/huXXX.md`, cambia el `hu_id` del pedido en
+> `agente.py` (última línea) y vuelve a correr `python3 agente.py`.
+> Para evaluarla necesitas también su `referencia/huXXX.json`.
+
+---
+
 ## Punto de partida (lo que ya teníamos)
 
 | Archivo | Qué hace |
